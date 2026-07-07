@@ -65,7 +65,7 @@ function M.setup()
         ["@variable"]   = { fg = M.colors.foreground },
 
         -- ====================================================================
-        -- Tools & Plugins (Native)
+        -- Tools & Plugins
         -- ====================================================================
         -- Diagnostics
         DiagnosticError = { fg = M.colors.bright_red },
@@ -87,6 +87,9 @@ function M.setup()
         PmenuThumb      = { bg = M.colors.bright_black },
         PmenuMatch      = { fg = M.colors.cyan, bold = true },
         PmenuMatchSel   = { fg = M.colors.cyan, bold = true },
+
+        -- LLM
+        LLM             = { fg = M.colors.bright_magenta },
 
         -- ====================================================================
         -- Messages & Statusline

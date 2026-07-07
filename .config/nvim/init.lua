@@ -102,16 +102,11 @@ vim.api.nvim_create_autocmd("FileType", {
 vim.opt.completeopt = { "menuone", "noselect", "fuzzy" }
 
 -- Automatically discovers and loads configs from the `lsp/` directory
-vim.lsp.enable({ "lua-ls", "dartls", "csharp-ls", "zls", "ts-ls", "terraformls" })
+vim.lsp.enable({ "csharp-ls", "dartls", "gopls", "lua-ls", "terraformls", "ts-ls", "zls" })
 
 vim.api.nvim_create_autocmd("LspAttach", {
     callback = function(args)
         local opts = { buffer = args.buf }
-        vim.keymap.set("n", "gra", function()
-            vim.lsp.buf.code_action({
-                filter = function(action) return action.disabled == nil or not action.disabled end,
-            })
-        end, opts)
         vim.keymap.set("n", "<leader>lf", function() vim.lsp.buf.format { async = true } end, opts)
         vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float, opts)
     end,
@@ -130,6 +125,14 @@ vim.api.nvim_create_autocmd('LspProgress', {
             percent = value.percentage,
         })
     end,
+})
+
+-- ============================================================================
+-- Plugins
+-- ============================================================================
+require("llm_complete").setup({
+    url = "http://127.0.0.1:11434/api/generate",
+    model = "qwen2.5-coder:7b-base",
 })
 
 -- ============================================================================
