@@ -1,0 +1,21 @@
+PKM_DIR="$HOME"/Documents/pkm
+
+function pkm-cd() {
+    cd "$PKM_DIR"
+}
+
+function pkm-view() {
+    (cd "$PKM_DIR" && vim . +'set conceallevel=2')
+}
+
+function pkm-daily() {
+    "$EDITOR" "$PKM_DIR"/daily/$(date +%F).md
+}
+
+function pkm-add() {
+    echo "- $1" > "$PKM_DIR"/daily/$(date +%F).md
+}
+
+function pkm-new() {
+    "$EDITOR" "$PKM_DIR"/"$1".md
+}

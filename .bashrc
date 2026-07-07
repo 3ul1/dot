@@ -14,3 +14,5 @@ alias ls='ls --color=auto'
 alias la='ls -A'
 alias ll='ls -l'
 alias dot='git --git-dir=$HOME/Projects/dot --work-tree=$HOME'
+
+source "$HOME/Documents/pkm/.pkm"
