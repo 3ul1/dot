@@ -33,6 +33,8 @@ set $bright_white   #FFFFFF
 exec swayidle -w timeout 300 'swaymsg "output * power off"' resume 'swaymsg "output * power on"'
 exec mako
 
+xwayland disable 
+
 output HDMI-A-2 {
     mode 3840x2160@59.997Hz
     position 0,0
