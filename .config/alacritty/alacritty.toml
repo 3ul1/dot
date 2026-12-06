@@ -1,5 +1,5 @@
 [general]
-import = ["plex_theme.toml"]
+import = ["../themes/current/alacritty.toml"]
 
 [window]
 padding = { x = 6, y = 6 }
@@ -7,7 +7,6 @@ decorations = "Buttonless"
 decorations_theme_variant = "Dark"
 
 [font]
-normal = { family = "IBM Plex Mono", style = "Text" }
 size = 15
 offset = { x = 0, y = 2 }
 

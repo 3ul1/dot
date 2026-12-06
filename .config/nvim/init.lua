@@ -8,6 +8,7 @@ vim.g.maplocalleader   = " "
 -- Options
 -- ============================================================================
 -- UI & Behavior
+vim.opt.background     = "dark"
 vim.opt.mouse          = ""
 vim.opt.title          = true
 vim.opt.number         = true
@@ -147,4 +148,4 @@ require("llm_complete").setup({
 -- ============================================================================
 -- Theme
 -- ============================================================================
-require("plex_theme").setup()
+require("theme").setup()

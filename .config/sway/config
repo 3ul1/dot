@@ -7,28 +7,7 @@ set $down  j
 set $up    k
 set $right l
 
-set $background     #121619
-set $foreground     #F2F4F8
-set $cursor         #E4E9F1
-set $selection      #222A2F
-
-set $black          #161616
-set $red            #FA4D56
-set $green          #24A148
-set $yellow         #F1C21B
-set $blue           #1192E8
-set $magenta        #A56EFF
-set $cyan           #007D79
-set $white          #F4F4F4
-
-set $bright_black   #525255
-set $bright_red     #FF8389
-set $bright_green   #42BE65
-set $bright_yellow  #FDDC69
-set $bright_blue    #33B1FF
-set $bright_magenta #BE95FF
-set $bright_cyan    #08DBDA
-set $bright_white   #FFFFFF
+include ../themes/current/sway.conf
 
 exec swayidle -w timeout 300 'swaymsg "output * power off"' resume 'swaymsg "output * power on"'
 exec mako

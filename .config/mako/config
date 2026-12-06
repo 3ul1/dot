@@ -1,9 +1,5 @@
+include=~/.config/themes/current/mako.conf
 font=IBM Plex Sans 12
-
-background-color=#222A2Fff
-text-color=#E4E9F1ff
-border-color=#525255ff
-progress-color=#007D79ff
 
 border-size=2
 border-radius=0
