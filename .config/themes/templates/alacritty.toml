@@ -1,0 +1,35 @@
+[font.normal]
+family = "@terminal_font_family@"
+style = "@terminal_font_style@"
+
+[colors.primary]
+background = "#@background@"
+foreground = "#@foreground@"
+
+[colors.cursor]
+text = "#@selection_background@"
+cursor = "#@cursor@"
+
+[colors.selection]
+text = "#@selection_foreground@"
+background = "#@selection_background@"
+
+[colors.normal]
+black   = "#@black@"
+red     = "#@red@"
+green   = "#@green@"
+yellow  = "#@yellow@"
+blue    = "#@blue@"
+magenta = "#@magenta@"
+cyan    = "#@cyan@"
+white   = "#@white@"
+
+[colors.bright]
+black   = "#@bright_black@"
+red     = "#@bright_red@"
+green   = "#@bright_green@"
+yellow  = "#@bright_yellow@"
+blue    = "#@bright_blue@"
+magenta = "#@bright_magenta@"
+cyan    = "#@bright_cyan@"
+white   = "#@bright_white@"

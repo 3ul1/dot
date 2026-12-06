@@ -1,0 +1,7 @@
+config-file = ../themes/current/ghostty.conf
+
+font-size = 15
+
+window-padding-x = 6
+window-padding-y = 6
+window-theme = dark
