@@ -102,9 +102,11 @@ local function apply(force)
         ErrorMsg                     = { fg = colors.bright_red },
         Error                        = { fg = colors.bright_red },
 
-        -- Statusline
+        -- Statusline & winbar
         StatusLine                   = { fg = colors.foreground, bg = colors.background, bold = true, underline = true },
         StatusLineNC                 = { fg = colors.bright_black, bg = colors.background },
+        WinBar                       = { fg = colors.foreground, bg = colors.background },
+        WinBarNC                     = { fg = colors.bright_black, bg = colors.background },
         ModeMsg                      = { fg = colors.bright_white, bold = true },
 
         -- Misc
