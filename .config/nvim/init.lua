@@ -83,11 +83,23 @@ vim.keymap.set("n", "<leader>q", function()
     end
 end)
 
+vim.keymap.set("n", "[l", ":lprev<CR>zz")
+vim.keymap.set("n", "]l", ":lnext<CR>zz")
+
+vim.keymap.set("n", "<leader>l", function()
+    if vim.fn.getloclist(0, { winid = 0 }).winid > 0 then
+        vim.cmd("lclose")
+    else
+        vim.cmd("lopen")
+    end
+end)
+
 vim.api.nvim_create_autocmd("FileType", {
     group = vim.api.nvim_create_augroup("QuickFixLogic", { clear = true }),
     pattern = "qf",
     callback = function()
         vim.opt_local.relativenumber = false
+        vim.opt_local.winbar = ""
         -- Jump and close
         vim.keymap.set("n", "<CR>", "<CR>:cclose<CR>", { buffer = true, silent = true })
         -- Preview and return focus
@@ -96,36 +108,33 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 -- ============================================================================
+-- Shortcuts
+-- ============================================================================
+-- Git (signs, history, blame)
+require("git").setup()
+vim.opt.statusline:append(" %{v:lua.require'git'.status()}")
+
+-- Project tree (incl. changed files) & path winbar
+require("project_tree").setup()
+
+-- ============================================================================
 -- LSP Configurations
 -- ============================================================================
 -- Enable native fuzzy matching for omnifunc
 vim.opt.completeopt = { "menuone", "noselect", "fuzzy" }
 
 -- Automatically discovers and loads configs from the `lsp/` directory
-vim.lsp.enable({ "csharp-ls", "dartls", "gopls", "lua-ls", "terraformls", "ts-ls", "zls" })
+vim.lsp.enable({ "csharp-ls", "dartls", "gopls", "jdtls", "lua-ls", "terraformls", "ts-ls", "zls" })
 
+-- Format with gq (formatexpr is set to the LSP on attach)
 vim.api.nvim_create_autocmd("LspAttach", {
     callback = function(args)
         local opts = { buffer = args.buf }
-        vim.keymap.set("n", "<leader>lf", function() vim.lsp.buf.format { async = true } end, opts)
         vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float, opts)
     end,
 })
 
--- Native progress UI
-vim.api.nvim_create_autocmd('LspProgress', {
-    callback = function(ev)
-        local value = ev.data.params.value
-        vim.api.nvim_echo({ { value.message or 'done' } }, false, {
-            id = 'lsp',
-            kind = 'progress',
-            source = "lsp",
-            title = value.title,
-            status = value.kind ~= 'end' and 'running' or 'success',
-            percent = value.percentage,
-        })
-    end,
-})
+vim.opt.statusline:append(" %{luaeval('vim.lsp.status()')}")
 
 -- ============================================================================
 -- Plugins

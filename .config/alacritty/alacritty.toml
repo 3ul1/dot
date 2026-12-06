@@ -2,7 +2,8 @@
 import = ["plex_theme.toml"]
 
 [window]
-padding = { x = 2, y = 2 }
+padding = { x = 6, y = 6 }
+decorations = "Buttonless"
 decorations_theme_variant = "Dark"
 
 [font]

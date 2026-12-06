@@ -16,3 +16,4 @@ alias ll='ls -l'
 alias dot='git --git-dir=$HOME/Projects/dot --work-tree=$HOME'
 
 source "$HOME/Documents/pkm/.pkm"
+[[ -f ~/.bashrc.local ]] && . ~/.bashrc.local

@@ -1,0 +1,50 @@
+# Left Cmd: focus & move windows
+lcmd - h : yabai -m window --focus west  || yabai -m display --focus west
+lcmd - j : yabai -m window --focus south || yabai -m display --focus south
+lcmd - k : yabai -m window --focus north || yabai -m display --focus north
+lcmd - l : yabai -m window --focus east  || yabai -m display --focus east
+
+lcmd + shift - h : ~/.config/yabai/window-actions.sh move west
+lcmd + shift - j : ~/.config/yabai/window-actions.sh move south
+lcmd + shift - k : ~/.config/yabai/window-actions.sh move north
+lcmd + shift - l : ~/.config/yabai/window-actions.sh move east
+
+lcmd - 0x1B          : ~/.config/yabai/window-actions.sh resize shrink
+lcmd - 0x18          : ~/.config/yabai/window-actions.sh resize grow
+lcmd - 0             : yabai -m space --balance
+lcmd + shift - space : yabai -m window --toggle float --grid 4:4:1:1:2:2
+lcmd + shift - f     : yabai -m window --toggle zoom-fullscreen
+lcmd + shift - r     : yabai -m space --rotate 90
+
+# Right Cmd (ralt): switch Spaces & monitors
+ralt - 1 : ~/.config/yabai/space-actions.sh focus 1
+ralt - 2 : ~/.config/yabai/space-actions.sh focus 2
+ralt - 3 : ~/.config/yabai/space-actions.sh focus 3
+ralt - 4 : ~/.config/yabai/space-actions.sh focus 4
+ralt - 5 : ~/.config/yabai/space-actions.sh focus 5
+ralt - 6 : ~/.config/yabai/space-actions.sh focus 6
+ralt - q : ~/.config/yabai/space-actions.sh focus q
+ralt - w : ~/.config/yabai/space-actions.sh focus w
+ralt - e : ~/.config/yabai/space-actions.sh focus e
+ralt - r : ~/.config/yabai/space-actions.sh focus r
+ralt - t : ~/.config/yabai/space-actions.sh focus t
+ralt - y : ~/.config/yabai/space-actions.sh focus y
+ralt - space : yabai -m display --focus next || yabai -m display --focus first
+
+# Right Cmd (ralt): send window to Space
+ralt + shift - 1 : ~/.config/yabai/space-actions.sh move 1
+ralt + shift - 2 : ~/.config/yabai/space-actions.sh move 2
+ralt + shift - 3 : ~/.config/yabai/space-actions.sh move 3
+ralt + shift - 4 : ~/.config/yabai/space-actions.sh move 4
+ralt + shift - 5 : ~/.config/yabai/space-actions.sh move 5
+ralt + shift - 6 : ~/.config/yabai/space-actions.sh move 6
+ralt + shift - q : ~/.config/yabai/space-actions.sh move q
+ralt + shift - w : ~/.config/yabai/space-actions.sh move w
+ralt + shift - e : ~/.config/yabai/space-actions.sh move e
+ralt + shift - r : ~/.config/yabai/space-actions.sh move r
+ralt + shift - t : ~/.config/yabai/space-actions.sh move t
+ralt + shift - y : ~/.config/yabai/space-actions.sh move y
+
+# Fix screenshorts with borders
+shift + cmd - 4 : pgrep -x borders >/dev/null && borders order=below; screencapture -i ~/Desktop/Screenshot_$(date +%Y-%m-%d_%H-%M-%S).png; pgrep -x borders >/dev/null && borders order=above
+ctrl + shift + cmd - 4 : pgrep -x borders >/dev/null && borders order=below; screencapture -ic; pgrep -x borders >/dev/null && borders order=above
