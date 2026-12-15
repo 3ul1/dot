@@ -113,8 +113,8 @@ client.urgent           $red          $red          $black        $red          
 
 bar {
     position top
-    # Center 2374 px on the 3840 px output at native scale.
-    gaps 0 733 0 733
+    # Center 1466 px (38.2%) on the 3840 px output at native scale.
+    gaps 0 1187 0 1187
     height 36
     font pango:$mono_font 14
     workspace_min_width 45
@@ -126,7 +126,7 @@ bar {
     bindsym button5 nop
 
     pango_markup enabled
-    status_command while LC_ALL=C date +'<span foreground="$neutral_300">%a %-d %b   </span>%H:%M<span foreground="$neutral_300">:%S</span>'; do sleep 1; done
+    status_command while LC_ALL=C date +'<span foreground="$neutral_300">%a %-d %b   </span>%H:%M<span foreground="$neutral_300">:%S&#160;</span>'; do sleep 1; done
 
     colors {
         background $neutral_700
