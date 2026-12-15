@@ -20,7 +20,6 @@ vim.opt.splitright     = true
 vim.opt.signcolumn     = "yes" -- Prevent layout shifts when diagnostics appear
 vim.opt.winborder      = "bold"
 vim.opt.cursorline     = true
-vim.opt.guicursor:append("i:block-blinkwait500-blinkon500-blinkoff500")
 vim.opt.wildoptions    = "pum,fuzzy"         -- Native fuzzy command line completion
 vim.opt.wildmode       = "longest:full,full" -- Shell-like completion behavior
 
