@@ -1,5 +1,5 @@
 set $mod Mod4
-set $term alacritty
+set $term ghostty
 set $menu fuzzel
 
 set $left  h
@@ -17,8 +17,8 @@ xwayland disable
 output HDMI-A-2 {
     mode 3840x2160@59.997Hz
     position 0,0
-    scale 1.25
-    background $black solid_color
+    scale 1
+    background $wallpaper
 }
 
 input type:keyboard {
@@ -96,31 +96,45 @@ bindsym --locked XF86AudioPrev exec playerctl previous
 bindsym --locked XF86AudioNext exec playerctl next
 bindsym --locked XF86AudioStop exec playerctl stop
 
-default_border pixel 2
-default_floating_border pixel 2
+font pango:$ui_font 11
+default_border pixel 1
+default_floating_border pixel 1
 
 gaps inner 8
-gaps outer 4
+gaps outer 0
+smart_borders on
+smart_gaps on
 
-client.focused          $white        $background $foreground $white        $white
-client.focused_inactive $bright_black $background $foreground $bright_black $bright_black
-client.unfocused        $bright_black $background $foreground $bright_black $bright_black
-client.urgent           $blue         $background $foreground $blue         $blue
+#                       border        title         text          indicator     child border
+client.focused          $neutral_500  $accent_900   $neutral_100  $neutral_500  $neutral_500
+client.focused_inactive $black        $neutral_900  $neutral_300  $black        $black
+client.unfocused        $black        $neutral_900  $neutral_300  $black        $black
+client.urgent           $red          $red          $black        $red          $red
 
 bar {
     position top
-    font pango:IBM Plex Sans 12
-    status_command while date +'%Y-%m-%d %H:%M:%S'; do sleep 1; done
+    # Center 2374 px on the 3840 px output at native scale.
+    gaps 0 733 0 733
+    height 36
+    font pango:$mono_font 14
+    workspace_min_width 45
+    status_edge_padding 10
+
+    # Keep workspace switching on the keyboard.
+    bindsym button1 nop
+    bindsym button4 nop
+    bindsym button5 nop
+
+    pango_markup enabled
+    status_command while LC_ALL=C date +'<span foreground="$neutral_300">%a %-d %b   </span>%H:%M<span foreground="$neutral_300">:%S</span>'; do sleep 1; done
 
     colors {
-        background $background
-        statusline $foreground
-        separator  $foreground
-
-        focused_workspace  $cursor     $cursor     $selection
-        active_workspace   $cursor     $selection  $cursor
-        inactive_workspace $background $background $foreground
-        urgent_workspace   $cyan       $cyan       $foreground
+        background $neutral_700
+        statusline $neutral_100
+        focused_workspace  $accent_900  $accent_900  $neutral_100
+        active_workspace   $neutral_700 $neutral_700 $neutral_100
+        inactive_workspace $neutral_700 $neutral_700 $neutral_300
+        urgent_workspace   $red         $red         $black
     }
 }
 

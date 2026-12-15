@@ -39,8 +39,8 @@ render() {
         # Read the palette before processing the template.
         FILENAME == ARGV[1] {
             if ($0 ~ /^[[:space:]]*(#|$)/) next
-            if ($1 !~ /^[a-z_]+$/ || NF != 2) exit 1
-            if ($1 ~ /^terminal_font_(family|style)$/) {
+            if ($1 !~ /^[a-z_][a-z_0-9]*$/ || NF != 2) exit 1
+            if ($1 ~ /^(ui_font_family|terminal_font_(family|style))$/) {
                 if ($2 !~ /^[[:alnum:] ._+-]+$/) exit 1
             } else if (length($2) != 6 || $2 ~ /[^[:xdigit:]]/) {
                 exit 1
@@ -52,7 +52,7 @@ render() {
         # Replace @key@ tokens. A remaining token means its value is missing.
         {
             for (key in values) gsub("@" key "@", values[key])
-            if ($0 ~ /@[a-z_]+@/) exit 1
+            if ($0 ~ /@[a-z_][a-z_0-9]*@/) exit 1
             print
         }
     ' "$palette" "$1"
@@ -69,6 +69,13 @@ for template in "$root"/templates/*; do
         exit 1
     fi
 done
+
+# Swaybg can read PNG even when its SVG loader is unavailable.
+if command -v rsvg-convert >/dev/null && rsvg-convert "$build/offset-rings.svg" -o "$build/offset-rings.png"; then
+    printf 'set $wallpaper %s/current/offset-rings.png fill\n' "$root" >> "$build/sway.conf"
+else
+    printf 'set $wallpaper $black solid_color\n' >> "$build/sway.conf"
+fi
 
 previous=$(readlink "$root/current" 2>/dev/null || true)
 ln -s "$target" "$build/current"

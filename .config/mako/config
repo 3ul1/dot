@@ -1,17 +1,17 @@
-include=~/.config/themes/current/mako.conf
-font=IBM Plex Sans 12
-
-border-size=2
+border-size=1
 border-radius=0
-padding=8
-margin=4
-width=350
-height=100
+padding=16,20
+outer-margin=15
+margin=5
+width=460
+height=200
 
 default-timeout=5000
 ignore-timeout=0
 
 anchor=top-right
 
-icons=1
+icons=0
 max-visible=5
+
+include=~/.config/themes/current/mako.conf

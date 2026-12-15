@@ -1,9 +1,9 @@
 return {
-    background           = "#@background@",
-    foreground           = "#@foreground@",
-    selection_background = "#@selection_background@",
-    selection_foreground = "#@selection_foreground@",
-    cursor               = "#@cursor@",
+    background           = "#@neutral_900@",
+    foreground           = "#@neutral_100@",
+    selection_background = "#@accent_900@",
+    selection_foreground = "#@accent_100@",
+    cursor               = "#@accent_500@",
 
     black                = "#@black@",
     red                  = "#@red@",
