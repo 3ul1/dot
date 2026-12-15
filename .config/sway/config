@@ -18,7 +18,7 @@ output HDMI-A-2 {
     mode 3840x2160@59.997Hz
     position 0,0
     scale 1
-    background $wallpaper
+    background /home/euli/Pictures/wallpaper.jpg fill
 }
 
 input type:keyboard {
@@ -101,9 +101,9 @@ default_border pixel 1
 default_floating_border pixel 1
 
 gaps inner 8
-gaps outer 0
-smart_borders on
-smart_gaps on
+gaps outer 8
+smart_borders off
+smart_gaps off
 
 #                       border        title         text          indicator     child border
 client.focused          $neutral_500  $accent_900   $neutral_100  $neutral_500  $neutral_500
@@ -129,7 +129,7 @@ bar {
     status_command while LC_ALL=C date +'<span foreground="$neutral_300">%a %-d %b   </span>%H:%M<span foreground="$neutral_300">:%S&#160;</span>'; do sleep 1; done
 
     colors {
-        background $neutral_700
+        background $neutral_900
         statusline $neutral_100
         focused_workspace  $accent_900  $accent_900  $neutral_100
         active_workspace   $neutral_700 $neutral_700 $neutral_100

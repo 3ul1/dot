@@ -70,13 +70,6 @@ for template in "$root"/templates/*; do
     fi
 done
 
-# Swaybg can read PNG even when its SVG loader is unavailable.
-if command -v rsvg-convert >/dev/null && rsvg-convert "$build/offset-rings.svg" -o "$build/offset-rings.png"; then
-    printf 'set $wallpaper %s/current/offset-rings.png fill\n' "$root" >> "$build/sway.conf"
-else
-    printf 'set $wallpaper $black solid_color\n' >> "$build/sway.conf"
-fi
-
 previous=$(readlink "$root/current" 2>/dev/null || true)
 ln -s "$target" "$build/current"
 # Move into the parent directory so mv replaces the link itself.

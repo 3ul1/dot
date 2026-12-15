@@ -18,7 +18,7 @@ local function apply(force)
         -- ====================================================================
         -- Core UI
         -- ====================================================================
-        Normal                       = { fg = colors.foreground, bg = colors.background },
+        Normal                       = { fg = colors.foreground, bg = "NONE" },
         Visual                       = { fg = colors.selection_foreground, bg = colors.selection_background },
         LineNr                       = { fg = colors.bright_black },
         Cursor                       = { fg = colors.background, bg = colors.cursor },
@@ -30,8 +30,8 @@ local function apply(force)
         IncSearch                    = { fg = colors.background, bg = colors.bright_yellow },
 
         -- Floating Windows
-        NormalFloat                  = { fg = colors.foreground, bg = colors.background },
-        FloatBorder                  = { fg = colors.bright_black, bg = colors.background },
+        NormalFloat                  = { fg = colors.foreground, bg = "NONE" },
+        FloatBorder                  = { fg = colors.bright_black, bg = "NONE" },
 
         -- ====================================================================
         -- Syntax
@@ -103,10 +103,10 @@ local function apply(force)
         Error                        = { fg = colors.bright_red },
 
         -- Statusline & winbar
-        StatusLine                   = { fg = colors.foreground, bg = colors.background, bold = true, underline = true },
-        StatusLineNC                 = { fg = colors.bright_black, bg = colors.background },
-        WinBar                       = { fg = colors.foreground, bg = colors.background },
-        WinBarNC                     = { fg = colors.bright_black, bg = colors.background },
+        StatusLine                   = { fg = colors.foreground, bg = "NONE", bold = true, underline = true },
+        StatusLineNC                 = { fg = colors.bright_black, bg = "NONE" },
+        WinBar                       = { fg = colors.foreground, bg = "NONE" },
+        WinBarNC                     = { fg = colors.bright_black, bg = "NONE" },
         ModeMsg                      = { fg = colors.bright_white, bold = true },
 
         -- Misc
