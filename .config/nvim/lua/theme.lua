@@ -19,6 +19,7 @@ local function apply(force)
         -- Core UI
         -- ====================================================================
         Normal                       = { fg = colors.foreground, bg = "NONE" },
+        WinSeparator                 = { fg = colors.separator, bg = "NONE", bold = false },
         Visual                       = { fg = colors.selection_foreground, bg = colors.selection_background },
         LineNr                       = { fg = colors.bright_black },
         Cursor                       = { fg = colors.background, bg = colors.cursor },

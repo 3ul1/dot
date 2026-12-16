@@ -4,7 +4,7 @@ set -eu
 root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 
 usage() {
-    printf 'Usage: %s list | set <theme>\n' "$0" >&2
+    printf 'Usage: %s list | colors [theme] | set <theme>\n' "$0" >&2
     exit 1
 }
 
@@ -15,6 +15,105 @@ case "${1:-list}" in
             name=${file##*/}
             printf '%s\n' "${name%.conf}"
         done
+        exit 0
+        ;;
+    colors)
+        [ "$#" -le 2 ] || usage
+        if [ "$#" -eq 2 ]; then
+            name=$2
+        else
+            current=$(readlink "$root/current" 2>/dev/null || true)
+            case "$current" in
+                .generated/*) name=${current#.generated/} ;;
+                *) printf 'No active theme. Run %s set <theme> first.\n' "$0" >&2; exit 1 ;;
+            esac
+            name=${name%%.*}
+        fi
+        palette="$root/palettes/$name.conf"
+        [ -f "$palette" ] || { printf 'Active palette not found: %s\n' "$name" >&2; exit 1; }
+        columns=${COLUMNS:-$(tput cols 2>/dev/null || printf 80)}
+        awk -F = -v width="$columns" '
+            function hexval(pair,    digits) {
+                digits = "0123456789ABCDEF"
+                return 16 * (index(digits, substr(pair, 1, 1)) - 1) + index(digits, substr(pair, 2, 1)) - 1
+            }
+
+            /^[[:space:]]*#/ {
+                section = $0
+                sub(/^[[:space:]]*#[[:space:]]*/, "", section)
+                next
+            }
+            /^[[:space:]]*$/ { next }
+            NF == 2 && $1 !~ /^(ui_font_family|terminal_font_(family|style))$/ {
+                hex = toupper($2)
+                if (length(hex) != 6 || hex ~ /[^[:xdigit:]]/) next
+                r = hexval(substr(hex, 1, 2))
+                g = hexval(substr(hex, 3, 2))
+                b = hexval(substr(hex, 5, 2))
+                count++
+                if (!(section in first)) {
+                    group_count++
+                    group[group_count] = section
+                    first[section] = count
+                }
+                last[section] = count
+                group_of[count] = section
+                red[count] = r; green[count] = g; blue[count] = b
+                label[count] = $1 " #" hex
+                if (section == "ANSI colors" && $1 ~ /^bright_/) {
+                    bright[$1] = count
+                } else if (section == "ANSI colors") {
+                    ansi[++ansi_count] = count
+                }
+            }
+            END {
+                cols = int(width / 30)
+                if (cols < 1) cols = 1
+                for (g = 1; g <= group_count; g++) {
+                    section = group[g]
+                    printf "%s\n", section
+                    if (section == "ANSI colors") {
+                        ansi_cols = cols
+                        if (ansi_cols > 1 && ansi_cols % 2) ansi_cols--
+                        for (i = 1; i <= ansi_count; i++) {
+                            regular = ansi[i]
+                            match(label[regular], /^[^ ]+/)
+                            name = substr(label[regular], RSTART, RLENGTH)
+                            paired[++pair_count] = regular
+                            paired[++pair_count] = bright["bright_" name]
+                        }
+                        start = 1
+                        while (start <= pair_count) {
+                            end = start + ansi_cols - 1
+                            if (end > pair_count) end = pair_count
+                            for (i = start; i <= end; i++) swatch(paired[i])
+                            printf "\n"
+                            for (i = start; i <= end; i++) swatch(paired[i])
+                            printf "\n"
+                            for (i = start; i <= end; i++) printf "%-30s", label[paired[i]]
+                            printf "\n"
+                            start = end + 1
+                        }
+                        if (g < group_count) printf "\n"
+                        continue
+                    }
+                    for (start = first[section]; start <= last[section]; start += cols) {
+                        end = start + cols - 1
+                        if (end > last[section]) end = last[section]
+                        for (i = start; i <= end; i++) swatch(i)
+                        printf "\n"
+                        for (i = start; i <= end; i++) swatch(i)
+                        printf "\n"
+                        for (i = start; i <= end; i++) printf "%-30s", label[i]
+                        printf "\n"
+                    }
+                    if (g < group_count) printf "\n"
+                }
+            }
+            function swatch(i) {
+                printf "\033[48;2;%d;%d;%dm        \033[0m%-22s", red[i], green[i], blue[i], ""
+            }
+        ' "$palette"
         exit 0
         ;;
     set) [ "$#" -eq 2 ] || usage ;;

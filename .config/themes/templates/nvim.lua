@@ -1,6 +1,7 @@
 return {
     background           = "#@neutral_900@",
     foreground           = "#@neutral_100@",
+    separator            = "#@neutral_500@",
     selection_background = "#@accent_900@",
     selection_foreground = "#@accent_100@",
     cursor               = "#@accent_500@",
