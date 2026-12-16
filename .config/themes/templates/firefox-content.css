@@ -1,0 +1,40 @@
+/* Palette colors for Firefox's own pages; ordinary websites are untouched. */
+@-moz-document
+    url("about:home"),
+    url("about:newtab"),
+    url("about:preferences"),
+    url("about:addons"),
+    url("about:config"),
+    url("about:logins"),
+    url("about:protections") {
+    :root {
+        color-scheme: light dark !important;
+        font-family: "@ui_font_family@" !important;
+        --theme-canvas: light-dark(#@neutral_100@, #@neutral_900@);
+        --theme-surface: light-dark(#@neutral_100@, #@neutral_700@);
+        --theme-text: light-dark(#@neutral_900@, #@neutral_100@);
+        --theme-muted: light-dark(#@neutral_500@, #@neutral_300@);
+        --theme-border: light-dark(#@neutral_300@, #@neutral_500@);
+        --theme-selection: #@accent_900@;
+        --theme-selection-text: #@neutral_100@;
+
+        --background-color-canvas: var(--theme-canvas) !important;
+        --background-color-box: var(--theme-surface) !important;
+        --text-color: var(--theme-text) !important;
+        --text-color-deemphasized: var(--theme-muted) !important;
+        --border-color: var(--theme-border) !important;
+        --color-accent-primary: var(--theme-muted) !important;
+    }
+
+    html,
+    body {
+        background-color: var(--theme-canvas) !important;
+        color: var(--theme-text) !important;
+        font-family: "@ui_font_family@" !important;
+    }
+
+    ::selection {
+        background-color: var(--theme-selection) !important;
+        color: var(--theme-selection-text) !important;
+    }
+}

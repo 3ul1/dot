@@ -1,0 +1,45 @@
+/* Firefox Nova browser chrome, colored from the active palette. */
+:root {
+    color-scheme: light dark !important;
+    font-family: "@ui_font_family@" !important;
+
+    --theme-canvas: light-dark(#@neutral_100@, #@neutral_900@);
+    --theme-surface: light-dark(#@neutral_100@, #@neutral_700@);
+    --theme-text: light-dark(#@neutral_900@, #@neutral_100@);
+    --theme-muted: light-dark(#@neutral_500@, #@neutral_300@);
+    --theme-border: light-dark(#@neutral_300@, #@neutral_500@);
+    --theme-selection: #@accent_900@;
+    --theme-selection-text: #@neutral_100@;
+
+    --toolbar-background-color: var(--theme-surface) !important;
+    --toolbar-text-color: var(--theme-text) !important;
+    --toolbar-field-background-color: var(--theme-canvas) !important;
+    --toolbar-field-background-color-focus: var(--theme-canvas) !important;
+    --toolbar-field-border-color: var(--theme-border) !important;
+    --toolbar-field-border-color-focus: var(--theme-border) !important;
+    --toolbar-field-text-color: var(--theme-text) !important;
+    --toolbar-field-text-color-focus: var(--theme-text) !important;
+    --toolbox-background-color-gradient-leading: var(--theme-canvas) !important;
+    --toolbox-background-color-gradient-trailing: var(--theme-canvas) !important;
+
+    --tab-background-color-selected: var(--theme-surface) !important;
+    --tab-text-color-selected: var(--theme-text) !important;
+    --tab-text-color: var(--theme-muted) !important;
+    --tab-border-color-selected-leading: #@accent_500@ !important;
+    --tab-border-color-selected-trailing: #@accent_500@ !important;
+
+    --panel-background-color: var(--theme-surface) !important;
+    --panel-color: var(--theme-text) !important;
+    --panel-border-color: var(--theme-border) !important;
+    --popup-background-color: var(--theme-surface) !important;
+    --popup-text-color: var(--theme-text) !important;
+    --popup-border-color: var(--theme-border) !important;
+    --autocomplete-popup-highlight-background: var(--theme-selection) !important;
+    --autocomplete-popup-highlight-color: var(--theme-selection-text) !important;
+
+    --sidebar-background-color: var(--theme-surface) !important;
+    --sidebar-text-color: var(--theme-text) !important;
+    --sidebar-border-color: var(--theme-border) !important;
+    --color-accent-primary: var(--theme-muted) !important;
+    --focus-outline-color: var(--theme-border) !important;
+}
